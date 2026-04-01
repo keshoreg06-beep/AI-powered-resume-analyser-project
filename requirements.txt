@@ -1,0 +1,10 @@
+streamlit
+pdfplumber
+sentence-transformers
+scikit-learn
+spacy
+google-generativeai
+python-dotenv
+matplotlib
+seaborn
+fpdf2
