@@ -11,7 +11,7 @@ from dotenv import load_dotenv
 from modules.parser import extract_text_from_pdf, parse_resume_sections
 from modules.embedder import compute_similarity, get_keyword_gaps
 from modules.llm import get_resume_suggestions, get_overall_tips
-from modules.utils import create_keyword_plot, create_gauge_chart, create_radar_chart, generate_pdf_report
+from modules.utils import create_keyword_plot, create_gauge_chart, create_radar_chart
 from modules.scorer import section_scores
 
 # Need to set page config first
@@ -33,9 +33,7 @@ with st.sidebar:
     jd_text = st.text_area("Job Description", height=200, placeholder="Paste the full job description here...")
     analyze_btn = st.button("Analyse Resume")
     
-    # We create empty placeholders to fill after the analysis is done.
     placeholder_gauge = st.empty()
-    placeholder_download = st.empty()
     
     st.markdown("---")
     st.markdown("### About")
@@ -109,15 +107,6 @@ if st.session_state.get('analysis_done'):
         st.markdown("### Match Score")
         gauge_fig = create_gauge_chart(match_score)
         st.pyplot(gauge_fig)
-        
-    with placeholder_download:
-        pdf_bytes = generate_pdf_report(match_score, matched_kw, missing_kw, suggestions, overall_tips)
-        st.download_button(
-            label="Download PDF Report",
-            data=pdf_bytes,
-            file_name="resume_analysis_report.pdf",
-            mime="application/pdf"
-        )
     
     # --- MAIN PANEL RENDERING ---
     st.markdown("### Analysis Results")
